@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ডেমো ফ্যাশন — মেয়েদের থ্রি-পিস ও কো-অর্ড সেট</title>
+<meta name="description" content="ডেমো ফ্যাশন — মেয়েদের থ্রি-পিস ও কো-অর্ড সেট। ক্যাশ অন ডেলিভারি, ৭ দিনে সহজ রিটার্ন।">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#fdf8f5;color:#2b2118;line-height:1.6}
+header{background:#7b2d5b;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+header h1{font-size:20px}
+header p{font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:#fff;border-bottom:1px solid #ead9de;position:sticky;top:58px;z-index:9}
+nav a{white-space:nowrap;font-size:14px;color:#7b2d5b;text-decoration:none;padding:4px 8px;border:1px solid #e5c8d4;border-radius:20px}
+#flash{display:none;background:#b71c1c;color:#fff;text-align:center;padding:8px;font-weight:700}
+#flash b{font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:0 auto;padding:12px 14px 40px}
+section{margin:22px 0}
+h2{font-size:18px;margin-bottom:10px;color:#7b2d5b}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.toolbar input,.toolbar select{padding:8px 10px;border:1px solid #d8b9c6;border-radius:8px;font-size:15px;background:#fff}
+.toolbar input{flex:1;min-width:160px}
+.chip{padding:6px 12px;border:1px solid #d8b9c6;border-radius:20px;background:#fff;cursor:pointer;font-size:14px}
+.chip.on{background:#7b2d5b;color:#fff;border-color:#7b2d5b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #ecdfe4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}
+.card .body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:16px}
+.price{font-size:17px;font-weight:700;color:#7b2d5b}
+.meta{font-size:13px;color:#6b5560}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:12px;background:#e8f5e9;color:#2e7d32;margin-right:4px}
+.badge.out{background:#fdecea;color:#b71c1c}
+.badge.cod{background:#e3f2fd;color:#1565c0}
+.stars{color:#f9a825;font-size:14px}
+.btn{display:block;text-align:center;background:#7b2d5b;color:#fff;text-decoration:none;padding:9px;border-radius:8px;margin-top:8px;font-weight:700}
+.btn.ghost{background:#fff;color:#7b2d5b;border:1px solid #7b2d5b}
+.heart{background:none;border:none;font-size:20px;cursor:pointer;align-self:flex-end}
+.policy{background:#fff;border:1px solid #ecdfe4;border-radius:12px;padding:14px}
+.policy li{margin-left:18px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #e5d3da;padding:8px;text-align:center;font-size:14px}
+th{background:#fbeef3}
+#detail{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20;overflow:auto}
+#detail .box{background:#fff;max-width:520px;margin:24px auto;border-radius:14px;padding:16px}
+#detail img{width:100%;border-radius:10px}
+#detail .close{float:right;font-size:22px;cursor:pointer;border:none;background:none}
+.review{background:#fff;border:1px solid #ecdfe4;border-radius:10px;padding:10px;margin-bottom:8px}
+input[type=text],input[type=file]{padding:9px 10px;border:1px solid #d8b9c6;border-radius:8px;font-size:15px;width:100%}
+#tryonCanvas{max-width:100%;border:1px solid #e5d3da;border-radius:10px;background:#fff}
+.note{font-size:13px;color:#6b5560}
+footer{text-align:center;color:#6b5560;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>👗 ডেমো ফ্যাশন</h1>
+  <p>মেয়েদের থ্রি-পিস ও কো-অর্ড সেট — ক্যাশ অন ডেলিভারি</p>
+</header>
+<div id="flash">🔥 <span id="flashTitle"></span> — শেষ হতে বাকি <b id="flashTimer"></b></div>
+<nav>
+  <a href="#products">পণ্য</a><a href="#reviews">রিভিউ</a><a href="#sizeguide">সাইজ গাইড</a>
+  <a href="#delivery">ডেলিভারি</a><a href="#return">রিটার্ন</a><a href="#track">অর্ডার ট্র্যাক</a>
+  <a href="#tryon">ট্রাই-অন</a><a href="#saved">সেভ করা ❤</a>
+</nav>
+<main>
+  <section id="products">
+    <h2>আমাদের পণ্য</h2>
+    <div class="toolbar">
+      <input type="text" id="q" placeholder="খুঁজুন — যেমন: মেরুন থ্রি-পিস">
+      <select id="cat"><option value="">সব ক্যাটাগরি</option></select>
+      <select id="price"><option value="">সব দাম</option><option value="0-1500">৳১৫০০ পর্যন্ত</option><option value="1500-2000">৳১৫০০–২০০০</option></select>
+      <select id="sort"><option value="pop">জনপ্রিয়তা</option><option value="low">দাম: কম থেকে বেশি</option><option value="high">দাম: বেশি থেকে কম</option></select>
+    </div>
+    <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="count"></p>
+  </section>
+
+  <section id="recent"><h2>সম্প্রতি দেখেছেন</h2><div class="grid" id="recentGrid"></div><p class="note" id="recentNote">এখনো কিছু দেখেননি।</p></section>
+
+  <section id="reviews"><h2>⭐ কাস্টমার রিভিউ</h2><div id="reviewList"></div></section>
+
+  <section id="sizeguide"><h2>📏 সাইজ গাইড</h2><div class="policy">
+    <p>উচ্চতা ও ওজন অনুযায়ী সঠিক সাইজ বেছে নিন — ভুল সাইজে রিটার্ন কমবে। মেসেঞ্জারে উচ্চতা-ওজন লিখলেও এজেন্ট সাইজ সাজিয়ে দেবে।</p>
+    <table id="sizeTable"><tr><th>সাইজ</th><th>উচ্চতা (সেমি)</th><th>ওজন (কেজি)</th></tr></table>
+  </div></section>
+
+  <section id="delivery"><h2>🚚 ডেলিভারি তথ্য</h2><div class="policy" id="deliveryInfo"></div></section>
+
+  <section id="return"><h2>↩️ রিটার্ন ও এক্সচেঞ্জ নীতি</h2><div class="policy" id="returnInfo"></div></section>
+
+  <section id="track"><h2>📦 অর্ডার ট্র্যাক করুন</h2><div class="policy">
+    <p>অর্ডার নম্বরটি লিখুন (যেমন ORD-20261203-0001), তারপর মেসেঞ্জারে গিয়ে নম্বরটি পাঠালেই এজেন্ট জানিয়ে দেবে অর্ডারটি কোন ধাপে আছে — নিশ্চিত → প্যাকিং → পাঠানো → ডেলিভারি।</p>
+    <input type="text" id="trackNo" placeholder="অর্ডার নম্বর লিখুন">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn" style="flex:1;border:none;cursor:pointer" onclick="copyTrack()">নম্বর কপি করুন</button>
+      <a class="btn" id="trackBtn" href="#" target="_blank" style="flex:1">মেসেঞ্জারে ট্র্যাক করুন</a>
+    </div>
+    <p class="note">অর্ডারের তথ্য শুধু আপনার — তাই ওয়েবসাইটে নম্বর দিয়ে সরাসরি দেখা যায় না, মেসেঞ্জারে এজেন্টই জানাবে।</p>
+  </div></section>
+
+  <section id="tryon"><h2>🪞 ট্রাই-অন প্রিভিউ</h2><div class="policy">
+    <p>নিজের ছবি দিন, ড্রেসটি বেছে নিন — ছবির উপর ড্রেসের প্রিভিউ দেখাবে। <b>এটা শুধু প্রিভিউ, আসল ফিট নয়</b> — আসল AI ট্রাই-অন নয়, সাধারণ ছবি-উপরে-ছবি।</p>
+    <input type="file" id="tryonFile" accept="image/*">
+    <div style="margin:8px 0"><select id="tryonDress" style="width:100%"></select></div>
+    <canvas id="tryonCanvas" width="500" height="500"></canvas>
+    <p class="note">ছবি আপনার ফোনেই থাকে — কোথাও আপলোড হয় না।</p>
+  </div></section>
+
+  <section id="saved"><h2>❤ সেভ করা পণ্য</h2><div class="grid" id="savedGrid"></div><p class="note" id="savedNote">এখনো কিছু সেভ করেননি — পণ্যের ❤ চাপুন।</p></section>
+</main>
+<div id="detail"><div class="box"><button class="close" onclick="closeDetail()">✕</button><div id="detailBody"></div></div></div>
+<footer>ডেমো ফ্যাশন — ক্যাশ অন ডেলিভারি • ৭ দিনে সহজ রিটার্ন • <span id="footYear"></span></footer>
+<script>
+let SHOP={},PRODUCTS=[],saved=JSON.parse(localStorage.getItem('df_saved')||'[]'),
+    recent=JSON.parse(localStorage.getItem('df_recent')||'[]');
+const $=id=>document.getElementById(id);
+const tk=n=>('৳'+Number(n).toLocaleString('en-IN'));
+function stars(r){if(!r)return '';let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return '<span class="stars">'+s+'</span> ';}
+
+async function load(){
+  try{SHOP=await (await fetch('shop.json')).json();}catch(e){SHOP={};}
+  try{PRODUCTS=await (await fetch('products.json')).json();}catch(e){PRODUCTS=[];}
+  if(!Array.isArray(PRODUCTS))PRODUCTS=[];
+  renderFlash();renderCats();renderTable();renderInfo();renderReviews();renderGrid();renderSaved();renderRecent();fillTryon();
+  $('footYear').textContent=new Date().getFullYear();
+}
+function flashLeft(){const e=SHOP.flash_sale&&SHOP.flash_sale.ends_at;if(!e)return null;const d=new Date(e)-Date.now();return d>0?d:null;}
+function renderFlash(){const ms=flashLeft();if(ms==null)return;$('flash').style.display='block';$('flashTitle').textContent=SHOP.flash_sale.title||'ফ্ল্যাশ সেল';
+  const tick=()=>{let s=Math.floor((new Date(SHOP.flash_sale.ends_at)-Date.now())/1000);if(s<=0){$('flash').style.display='none';return;}
+  $('flashTimer').textContent=Math.floor(s/3600)+' ঘণ্টা '+Math.floor(s%3600/60)+' মিনিট '+s%60+' সেকেন্ড';};tick();setInterval(tick,1000);}
+function renderCats(){const cats=[...new Set(PRODUCTS.map(p=>p.category).filter(Boolean))];
+  $('cat').innerHTML='<option value="">সব ক্যাটাগরি</option>'+cats.map(c=>'<option>'+c+'</option>').join('');
+  $('chips').innerHTML=cats.map(c=>'<button class="chip" onclick="chipCat(\''+c+'\')">'+c+'</button>').join('');}
+function chipCat(c){$('cat').value=c;renderGrid();}
+function stockBadge(p){const s=p.stock==null?null:Number(p.stock);if(s===null)return '';if(s<=0)return '<span class="badge out">স্টক শেষ</span>';return '<span class="badge">এখন '+s+'টা আছে</span>';}
+function ratingLine(p){if(p.rating)return stars(p.rating)+'('+(p.review_count||0)+' রিভিউ)';return '<span class="note">নতুন পণ্য — এখনো রিভিউ নেই</span>';}
+function cardHTML(p){return '<div class="card"><img loading="lazy" src="'+p.image_url+'" alt="'+p.name+'" onclick="openDetail(\''+p.id+'\')">'
+ +'<div class="body"><button class="heart" onclick="toggleSave(\''+p.id+'\',this)">'+(saved.includes(p.id)?'❤️':'🤍')+'</button>'
+ +'<h3>'+p.name+'</h3><div class="price">'+tk(p.price)+'</div><div class="meta">'+(p.colour||'')+' • '+(p.material||'')+'</div>'
+ +'<div>'+ratingLine(p)+'</div><div>'+stockBadge(p)+'<span class="badge cod">ক্যাশ অন ডেলিভারি</span></div>'
+ +'<p class="note">↩️ ৭ দিনে সহজ রিটার্ন/এক্সচেঞ্জ</p>'
+ +(p.stock>0?'<a class="btn" href="'+(SHOP.page_url||'#')+'" target="_blank">মেসেঞ্জারে অর্ডার করুন</a>':'<a class="btn ghost" href="'+(SHOP.page_url||'#')+'" target="_blank">স্টক এলে জানতে চাই</a>')
+ +'</div></div>';}
+function filtered(){let list=PRODUCTS.slice();const q=$('q').value.trim().toLowerCase();
+  if(q)list=list.filter(p=>(p.name+' '+(p.description||'')+' '+(p.colour||'')).toLowerCase().includes(q));
+  const c=$('cat').value;if(c)list=list.filter(p=>p.category===c);
+  const pr=$('price').value;if(pr){const[a,b]=pr.split('-').map(Number);list=list.filter(p=>p.price>=a&&p.price<=b);}
+  const s=$('sort').value;if(s==='low')list.sort((a,b)=>a.price-b.price);if(s==='high')list.sort((a,b)=>b.price-a.price);
+  if(s==='pop')list.sort((a,b)=>(b.review_count||0)-(a.review_count||0));return list;}
+function renderGrid(){const list=filtered();$('grid').innerHTML=list.map(cardHTML).join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>';$('count').textContent=list.length+'টি পণ্য দেখানো হচ্ছে।';}
+['q','cat','price','sort'].forEach(id=>$(id).addEventListener('input',renderGrid));
+function toggleSave(id,btn){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('df_saved',JSON.stringify(saved));btn.textContent=saved.includes(id)?'❤️':'🤍';renderSaved();}
+function renderSaved(){const list=PRODUCTS.filter(p=>saved.includes(p.id));$('savedGrid').innerHTML=list.map(cardHTML).join('');$('savedNote').style.display=list.length?'none':'block';}
+function pushRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,6);localStorage.setItem('df_recent',JSON.stringify(recent));renderRecent();}
+function renderRecent(){const list=recent.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);$('recentGrid').innerHTML=list.map(cardHTML).join('');$('recentNote').style.display=list.length?'none':'block';}
+function related(p){return PRODUCTS.filter(x=>x.id!==p.id&&(x.category===p.category||x.material===p.material)).slice(0,3);}
+function openDetail(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;pushRecent(id);
+  let rev='';if(p.reviews&&p.reviews.length){rev='<h3>রিভিউ</h3>'+p.reviews.map(r=>'<div class="review">'+stars(r.rating)+'<b>'+r.name+'</b><br>'+r.text+'</div>').join('');}
+  else rev='<p class="note">এখনো কোনো রিভিউ নেই — কিনে প্রথম রিভিউ দিন।</p>';
+  $('detailBody').innerHTML='<img src="'+p.image_url+'" alt="'+p.name+'"><h2 style="margin-top:8px">'+p.name+'</h2>'
+  +'<div class="price">'+tk(p.price)+'</div><p>'+(p.description||'')+'</p>'
+  +'<p class="meta">রং: '+(p.colour||'-')+' • কাপড়: '+(p.material||'-')+' • সাইজ: '+((p.sizes||[]).join(', ')||p.size||'-')+'</p>'
+  +'<div>'+ratingLine(p)+'</div><div>'+stockBadge(p)+'<span class="badge cod">ক্যাশ অন ডেলিভারি</span></div>'
+  +'<p class="note">↩️ ৭ দিনে সহজ রিটার্ন/এক্সচেঞ্জ</p>'
+  +(p.stock>0?'<a class="btn" href="'+(SHOP.page_url||'#')+'" target="_blank">মেসেঞ্জারে অর্ডার করুন</a>':'<p><b>স্টক শেষ</b> — মেসেঞ্জারে জানালে স্টক এলে খবর দেবো।</p>')
+  +rev+'<h3 style="margin-top:12px">এটার সাথে মানাবে</h3><div class="grid">'+related(p).map(cardHTML).join('')+'</div>';
+  $('detail').style.display='block';}
+function closeDetail(){$('detail').style.display='none';}
+$('detail').addEventListener('click',e=>{if(e.target.id==='detail')closeDetail();});
+function renderReviews(){let all=[];PRODUCTS.forEach(p=>(p.reviews||[]).forEach(r=>all.push({p:p.name,...r})));
+  $('reviewList').innerHTML=all.length?all.map(r=>'<div class="review">'+stars(r.rating)+'<b>'+r.name+'</b> — '+r.p+'<br>'+r.text+'</div>').join('')
+  :'<p class="note">এখনো কোনো রিভিউ জমা হয়নি। প্রথম কিনে রিভিউ দিলে এখানে দেখাবে — রিভিউ শুধু আসল ক্রেতারটাই দেখানো হয়।</p>';}
+function renderTable(){const ch=SHOP.size_chart||[];$('sizeTable').innerHTML='<tr><th>সাইজ</th><th>উচ্চতা (সেমি)</th><th>ওজন (কেজি)</th></tr>'
+  +ch.map(r=>'<tr><td><b>'+r.size+'</b></td><td>'+r.height_cm[0]+'–'+r.height_cm[1]+'</td><td>'+r.weight_kg[0]+'–'+r.weight_kg[1]+'</td></tr>').join('');}
+function renderInfo(){const d=SHOP;$('deliveryInfo').innerHTML='<ul><li>ঢাকার ভিতরে ডেলিভারি চার্জ ৳'+(d.delivery_dhaka||60)+' — সময় '+(d.delivery_time_dhaka||'২-৩ দিন')+'</li>'
+  +'<li>ঢাকার বাইরে ডেলিভারি চার্জ ৳'+(d.delivery_outside||120)+' — সময় '+(d.delivery_time_outside||'৩-৫ দিন')+'</li>'
+  +'<li>পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, খুলে দেখে পেমেন্ট</li><li>অর্ডারের পর দোকান থেকে ফোনে নিশ্চিত করা হবে।</li></ul>';
+  $('returnInfo').innerHTML='<ul><li>'+(d.return_policy||'৭ দিনের মধ্যে সহজ রিটার্ন/এক্সচেঞ্জ।')+'</li><li>সাইজ না মিললে বিনামূল্যে এক্সচেঞ্জ।</li><li>রিটার্ন করতে মেসেঞ্জারে "রিটার্ন করতে চাই" লিখে অর্ডার নম্বর দিন।</li></ul>';
+  $('trackBtn').href=d.page_url||'#';}
+function copyTrack(){const v=$('trackNo').value.trim();if(!v){alert('আগে অর্ডার নম্বর লিখুন');return;}navigator.clipboard&&navigator.clipboard.writeText(v);alert('নম্বর কপি হয়েছে — মেসেঞ্জারে গিয়ে পাঠান');}
+function fillTryon(){$('tryonDress').innerHTML=PRODUCTS.map(p=>'<option value="'+p.image_url+'">'+p.name+' — '+tk(p.price)+'</option>').join('');}
+let tryonPhoto=null;
+$('tryonFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{tryonPhoto=im;drawTryon();};im.src=ev.target.result;};r.readAsDataURL(f);});
+$('tryonDress').addEventListener('change',drawTryon);
+function drawTryon(){const c=$('tryonCanvas'),x=c.getContext('2d');x.clearRect(0,0,500,500);x.fillStyle='#fff';x.fillRect(0,0,500,500);
+  if(tryonPhoto){const s=Math.min(500/tryonPhoto.width,500/tryonPhoto.height);const w=tryonPhoto.width*s,h=tryonPhoto.height*s;x.drawImage(tryonPhoto,(500-w)/2,(500-h)/2,w,h);}
+  const dress=new Image();dress.crossOrigin='anonymous';dress.onload=()=>{x.globalAlpha=.92;const w=230,h=230*dress.height/dress.width;x.drawImage(dress,135,190,w,h);x.globalAlpha=1;
+  x.fillStyle='#7b2d5b';x.font='15px sans-serif';x.fillText('প্রিভিউ — আসল ফিট নয়',12,24);};
+  dress.src=$('tryonDress').value;}
+load();
+</script>
+</body>
+</html>
