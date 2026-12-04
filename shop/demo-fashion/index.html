@@ -24,6 +24,14 @@ h2{font-size:18px;margin-bottom:10px;color:#7b2d5b}
 .chip{padding:6px 12px;border:1px solid #d8b9c6;border-radius:20px;background:#fff;cursor:pointer;font-size:14px}
 .chip.on{background:#7b2d5b;color:#fff;border-color:#7b2d5b}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+/* Stories strip — Facebook stories style: all products in one
+   horizontal row, swipe to browse, tap a product to choose it. */
+.stories{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 118px;scroll-snap-align:start;cursor:pointer;text-align:center}
+.story img{width:118px;height:158px;object-fit:cover;border-radius:16px;border:2px solid #7b2d5b;display:block}
+.story .nm{font-size:13px;font-weight:700;line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.story .pr{font-size:13px;font-weight:700;color:#7b2d5b}
 .card{background:#fff;border:1px solid #ecdfe4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}
 .card .body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -67,6 +75,8 @@ footer{text-align:center;color:#6b5560;font-size:13px;padding:20px}
 <main>
   <section id="products">
     <h2>আমাদের পণ্য</h2>
+    <p class="note" style="margin-bottom:4px">👆 টেনে দেখুন — পছন্দের পণ্যে চাপ দিলেই বেছে নিতে পারবেন</p>
+    <div class="stories" id="stories"></div>
     <div class="toolbar">
       <input type="text" id="q" placeholder="খুঁজুন — যেমন: মেরুন থ্রি-পিস">
       <select id="cat"><option value="">সব ক্যাটাগরি</option></select>
@@ -124,9 +134,10 @@ async function load(){
   try{SHOP=await (await fetch('shop.json')).json();}catch(e){SHOP={};}
   try{PRODUCTS=await (await fetch('products.json')).json();}catch(e){PRODUCTS=[];}
   if(!Array.isArray(PRODUCTS))PRODUCTS=[];
-  renderFlash();renderCats();renderTable();renderInfo();renderReviews();renderGrid();renderSaved();renderRecent();fillTryon();
+  renderFlash();renderCats();renderTable();renderInfo();renderReviews();renderGrid();renderSaved();renderRecent();fillTryon();renderStories();
   $('footYear').textContent=new Date().getFullYear();
 }
+function renderStories(){$('stories').innerHTML=PRODUCTS.map(p=>'<div class="story" onclick="openDetail(\''+p.id+'\')"><img loading="lazy" src="'+p.image_url+'" alt="'+p.name+'"><div class="nm">'+p.name+'</div><div class="pr">'+tk(p.price)+'</div></div>').join('');}
 function flashLeft(){const e=SHOP.flash_sale&&SHOP.flash_sale.ends_at;if(!e)return null;const d=new Date(e)-Date.now();return d>0?d:null;}
 function renderFlash(){const ms=flashLeft();if(ms==null)return;$('flash').style.display='block';$('flashTitle').textContent=SHOP.flash_sale.title||'ফ্ল্যাশ সেল';
   const tick=()=>{let s=Math.floor((new Date(SHOP.flash_sale.ends_at)-Date.now())/1000);if(s<=0){$('flash').style.display='none';return;}
